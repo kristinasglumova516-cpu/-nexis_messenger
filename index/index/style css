@@ -416,3 +416,102 @@ h1 {
     padding: 12px;
   }
 }
+/* AUTHENTICATION */
+
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  background: #171f2b;
+}
+
+.auth-brand {
+  margin-bottom: 35px;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: #929eae;
+  margin-bottom: 24px;
+}
+
+.auth-card label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #b8c4d3;
+  font-size: 14px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #303d4e;
+  border-radius: 10px;
+  background: #101722;
+  color: white;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #568bc7;
+}
+
+.auth-card form > button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #3979b9;
+  color: white;
+  cursor: pointer;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  color: #929eae;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #75aee9;
+  cursor: pointer;
+}
+
+#authMessage {
+  margin-top: 15px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#registerNameField[hidden] {
+  display: none;
+}
+
+/* Hide the application until login */
+
+#app:not(.authenticated) > .topbar,
+#app:not(.authenticated) > .main-content,
+#app:not(.authenticated) > .bottom-nav {
+  display: none;
+}
+
+#app.authenticated > .auth-screen {
+  display: none;
+}
