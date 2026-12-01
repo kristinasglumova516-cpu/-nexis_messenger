@@ -1,0 +1,2 @@
+const SUPABASE_URL = "https://qikigqubakkenqmzylva.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_d1di86c1RazraeFYWK4-9g_n7QWvFGV";
