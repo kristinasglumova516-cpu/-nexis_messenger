@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,6 +10,47 @@
 <body>
 
   <div id="app">
+
+    <!-- AUTHENTICATION -->
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="brand auth-brand">
+          <span class="brand-icon">N</span>
+          <span>NEXIS</span>
+        </div>
+
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authDescription">Войди в свой аккаунт NEXIS</p>
+
+        <form id="authForm">
+          <div id="registerNameField" hidden>
+            <label for="registerName">Твоё имя</label>
+            <input id="registerName" type="text"
+              placeholder="Как тебя называть?">
+          </div>
+
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email"
+            placeholder="name@example.com" required>
+
+          <label for="authPassword">Пароль</label>
+          <input id="authPassword" type="password"
+            placeholder="Минимум 6 символов"
+            minlength="6" required>
+
+          <button type="submit" id="authSubmit">Войти</button>
+        </form>
+
+        <p class="auth-switch">
+          <span id="authSwitchText">Нет аккаунта?</span>
+          <button type="button" id="authSwitch">Создать аккаунт</button>
+        </p>
+
+        <p id="authMessage" role="status"></p>
+      </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-icon">N</span>
@@ -37,36 +77,13 @@
 
         <div class="section-label">RECENT CHATS</div>
 
-        <div class="chat-list">
-          <button class="chat-item" data-chat="adelya">
-            <div class="chat-avatar blue">A</div>
-            <div class="chat-info">
-              <div class="chat-top">
-                <strong>Аделя</strong>
-                <span>12:42</span>
-              </div>
-              <div class="chat-bottom">
-                <span>Начнём общаться в NEXIS!</span>
-                <span class="unread-dot"></span>
-              </div>
-            </div>
-          </button>
-
-          <button class="chat-item" data-chat="friend">
-            <div class="chat-avatar gray">F</div>
-            <div class="chat-info">
-              <div class="chat-top">
-                <strong>Друг</strong>
-                <span>Вчера</span>
-              </div>
-              <div class="chat-bottom">
-                <span>Здесь появятся сообщения</span>
-              </div>
-            </div>
-          </button>
+        <div class="chat-list" id="chatList">
+          <p class="empty-chat-message">Здесь появятся твои чаты.</p>
         </div>
 
-        <button class="new-chat-button" id="newChatButton">+ New message</button>
+        <button class="new-chat-button" id="newChatButton">
+          + New message
+        </button>
       </section>
 
       <section class="screen" id="favoritesScreen">
@@ -76,6 +93,7 @@
             <h1>Favorites</h1>
           </div>
         </div>
+
         <div class="empty-state">
           <span class="empty-icon">☆</span>
           <h2>Favorite contacts</h2>
@@ -96,11 +114,14 @@
             <div class="chat-avatar blue large">R</div>
             <div>
               <strong id="profileName">Roman</strong>
-              <p>Personal profile</p>
+              <p id="profileNexisId">NEXIS ID</p>
             </div>
           </div>
+
           <label for="nickname">Nickname</label>
-          <input id="nickname" type="text" placeholder="Your nickname">
+          <input id="nickname" type="text"
+            placeholder="Your nickname">
+
           <button id="saveNickname">Save changes</button>
         </div>
 
@@ -108,6 +129,7 @@
           <strong>Account</strong>
           <p>Account settings</p>
           <p>Privacy and security</p>
+          <button id="logoutButton">Выйти из аккаунта</button>
         </div>
       </section>
 
@@ -132,10 +154,11 @@
         <i class="nav-indicator"></i>
       </button>
     </nav>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="script.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
