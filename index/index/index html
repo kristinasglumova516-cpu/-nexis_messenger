@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10151d">
+  <title>NEXIS — Messenger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">N</span>
+        <span>NEXIS</span>
+      </div>
+      <button class="avatar" id="profileButton">R</button>
+    </header>
+
+    <main class="main-content">
+
+      <section class="screen active" id="messagesScreen">
+        <div class="screen-heading">
+          <div>
+            <p class="eyebrow">YOUR SPACE</p>
+            <h1>Messages</h1>
+          </div>
+          <button class="icon-button" aria-label="Поиск">⌕</button>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" placeholder="Search conversations...">
+        </div>
+
+        <div class="section-label">RECENT CHATS</div>
+
+        <div class="chat-list">
+          <button class="chat-item" data-chat="adelya">
+            <div class="chat-avatar blue">A</div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <strong>Аделя</strong>
+                <span>12:42</span>
+              </div>
+              <div class="chat-bottom">
+                <span>Начнём общаться в NEXIS!</span>
+                <span class="unread-dot"></span>
+              </div>
+            </div>
+          </button>
+
+          <button class="chat-item" data-chat="friend">
+            <div class="chat-avatar gray">F</div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <strong>Друг</strong>
+                <span>Вчера</span>
+              </div>
+              <div class="chat-bottom">
+                <span>Здесь появятся сообщения</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <button class="new-chat-button" id="newChatButton">+ New message</button>
+      </section>
+
+      <section class="screen" id="favoritesScreen">
+        <div class="screen-heading">
+          <div>
+            <p class="eyebrow">YOUR NETWORK</p>
+            <h1>Favorites</h1>
+          </div>
+        </div>
+        <div class="empty-state">
+          <span class="empty-icon">☆</span>
+          <h2>Favorite contacts</h2>
+          <p>Your favorite people will appear here.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="settingsScreen">
+        <div class="screen-heading">
+          <div>
+            <p class="eyebrow">PERSONAL SPACE</p>
+            <h1>Settings</h1>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="profile-preview">
+            <div class="chat-avatar blue large">R</div>
+            <div>
+              <strong id="profileName">Roman</strong>
+              <p>Personal profile</p>
+            </div>
+          </div>
+          <label for="nickname">Nickname</label>
+          <input id="nickname" type="text" placeholder="Your nickname">
+          <button id="saveNickname">Save changes</button>
+        </div>
+
+        <div class="settings-card">
+          <strong>Account</strong>
+          <p>Account settings</p>
+          <p>Privacy and security</p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-screen="messagesScreen">
+        <span>▤</span>
+        <small>Messages</small>
+        <i class="nav-indicator"></i>
+      </button>
+
+      <button class="nav-button" data-screen="favoritesScreen">
+        <span>☆</span>
+        <small>Favorites</small>
+        <i class="nav-indicator"></i>
+      </button>
+
+      <button class="nav-button" data-screen="settingsScreen">
+        <span>⚙</span>
+        <small>Settings</small>
+        <i class="nav-indicator"></i>
+      </button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
